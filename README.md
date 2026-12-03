@@ -29,6 +29,7 @@ An **AI gateway** (also called an **LLM gateway** or **LLM proxy**) is a unified
 | [LiteLLM](#litellm) | Yes | Self-hosted, 100+ providers | Cost-conscious teams |
 | [Kong AI Gateway](#kong-ai-gateway) | Partial | Enterprise API management | Large organizations |
 | [Cloudflare AI Gateway](#cloudflare-ai-gateway) | No | Edge caching, global network | Performance-focused apps |
+| [SandBase](#sandbase) | No | One key for LLM, media and data APIs | Agent and multi-API apps |
 
 ---
 
@@ -241,6 +242,40 @@ console.log(response.choices[0].message.content);
 - [Cloudflare AI Gateway Docs](https://developers.cloudflare.com/ai-gateway/)
 - [Supported Providers](https://developers.cloudflare.com/ai-gateway/providers/)
 - [Unified API (OpenAI Compatible)](https://developers.cloudflare.com/ai-gateway/usage/chat-completion/)
+
+---
+
+## [SandBase](https://www.sandbase.ai)
+
+**SandBase** is a hosted AI gateway that gives one API key and one prepaid balance for 2,000+ models and APIs, including LLMs, image/video/audio models, and data APIs such as web search and social media. Its LLM endpoint is OpenAI-compatible (and also accepts Anthropic Messages requests), with pay-per-call billing, same-model fallback across upstream providers, and per-key spending limits.
+
+### SandBase Integration
+
+> Code adapted from [SandBase Documentation](https://www.sandbase.ai/docs)
+
+```python
+import openai
+
+client = openai.OpenAI(
+    base_url="https://api.sandbase.ai/v1",
+    api_key="your-sandbase-api-key",
+)
+
+response = client.chat.completions.create(
+    model="openai/gpt-5.2",
+    messages=[
+        {"role": "user", "content": "How do I integrate SandBase with my Python application?"}
+    ]
+)
+
+print(response.choices[0].message.content)
+```
+
+### SandBase Resources
+
+- [SandBase Documentation](https://www.sandbase.ai/docs)
+- [Model List & Pricing](https://www.sandbase.ai/models)
+- [Data APIs](https://www.sandbase.ai/apis)
 
 ---
 
